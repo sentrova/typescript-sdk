@@ -1,0 +1,94 @@
+{
+  "name": "genai-telemetry",
+  "version": "1.3.0",
+  "description": "Observability SDK for LLM applications: trace OpenAI, Anthropic, Gemini, LangChain.js and LlamaIndex.TS calls and send them to Splunk, Elasticsearch, OpenTelemetry, Datadog, Prometheus, Loki, CloudWatch and more.",
+  "author": "Kamal Singh Bisht <kamal.bisht@ieee.org>",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/rootiq-ai/genai-telemetry-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rootiq-ai/genai-telemetry-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rootiq-ai/genai-telemetry-js/issues"
+  },
+  "keywords": [
+    "llm",
+    "genai",
+    "observability",
+    "telemetry",
+    "tracing",
+    "openai",
+    "anthropic",
+    "gemini",
+    "langchain",
+    "llamaindex",
+    "splunk",
+    "opentelemetry",
+    "otlp",
+    "elasticsearch",
+    "datadog",
+    "prometheus",
+    "loki",
+    "cloudwatch"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "version": "node scripts/sync-version.mjs && git add src/version.ts",
+    "typecheck:examples": "tsc --noEmit -p tsconfig.examples.json",
+    "smoke": "node scripts/smoke.cjs"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-cloudwatch-logs": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-cloudwatch-logs": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.1194.0",
+    "@google/genai": "^3.12.0",
+    "@google/generative-ai": "^0.24.1",
+    "@langchain/core": "^1.5.6",
+    "@llamaindex/core": "^0.6.22",
+    "@types/node": "^22.20.8",
+    "langchain": "^1.6.13",
+    "openai": "^7.80.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+genai-telemetry (TypeScript)
+Copyright 2026 Kamal Singh Bisht
+
+This product is a TypeScript port of the genai-telemetry Python SDK by the same author.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
