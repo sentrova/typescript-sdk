@@ -262,4 +262,4 @@ Examples are in [`examples/`](examples). Run one with `npx tsx --tsconfig tsconf
 
 ## License
 
-Apache-2.0 © Kamal Singh Bisht
+Apache-2.0
