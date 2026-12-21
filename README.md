@@ -606,4 +606,4 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[Apache-2.0](LICENSE) © Kamal Singh Bisht
+[Apache-2.0](LICENSE)
